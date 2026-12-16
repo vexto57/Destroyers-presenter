@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DESTROYERS | Cinematic Team Presenter</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- ========== SETUP / EDITOR ========== -->
+  <div id="setup-screen" class="screen active">
+    <div class="setup-container">
+      <header class="setup-header">
+        <div class="logo-mark">D</div>
+        <h1>DESTROYERS</h1>
+        <p class="tagline">Cinematic Team Presentation Builder</p>
+      </header>
+
+      <section class="team-meta card">
+        <label>Team Name</label>
+        <input type="text" id="team-name" value="DESTROYERS" maxlength="30">
+        <label>Tagline / Motto</label>
+        <input type="text" id="team-motto" value="Unstoppable. Unbreakable. Undefeated." maxlength="70">
+      </section>
+
+      <!-- COACH -->
+      <section class="member-card card" data-role="coach">
+        <div class="member-header">
+          <span class="role-badge coach">COACH</span>
+          <h2>Head Coach</h2>
+        </div>
+        <p class="hint">Recommended: full-body photo, commanding pose, ideally with a foot resting on a ball. Black kit preferred.</p>
+        <div class="upload-row">
+          <div class="photo-preview" id="coach-preview"><span>Photo</span></div>
+          <div class="fields">
+            <input type="text" id="coach-name" placeholder="Full name" value="Marcus Hale">
+            <input type="text" id="coach-title" placeholder="Title" value="Head Coach">
+            <textarea id="coach-bio" rows="3" placeholder="Leadership statement">Leads the vision and direction for the entire squad. Sets the standard every training session and match day.</textarea>
+          </div>
+        </div>
+        <input type="file" id="coach-photo" accept="image/*" hidden>
+        <button type="button" class="btn-upload" data-target="coach-photo">Upload Coach Photo</button>
+      </section>
+
+      <!-- GOALKEEPER -->
+      <section class="member-card card" data-role="gk">
+        <div class="member-header">
+          <span class="role-badge gk">GOALKEEPER</span>
+          <h2>The Last Line of Defence</h2>
+        </div>
+        <p class="hint">Recommended: catching / diving / set pose holding a ball (like the reference match-day image). The presentation will highlight the ball.</p>
+        <div class="upload-row">
+          <div class="photo-preview" id="gk-preview"><span>Photo</span></div>
+          <div class="fields">
+            <input type="text" id="gk-name" placeholder="Full name" value="Kai Rivera">
+            <input type="text" id="gk-title" placeholder="Position" value="Goalkeeper">
+            <textarea id="gk-bio" rows="3" placeholder="Short description">Commands the box with ice-cold focus. The final barrier between the opposition and the net.</textarea>
+          </div>
+        </div>
+        <input type="file" id="gk-photo" accept="image/*" hidden>
+        <button type="button" class="btn-upload" data-target="gk-photo">Upload Goalkeeper Photo</button>
+      </section>
+
+      <!-- PLAYERS -->
+      <section class="players-section card">
+        <div class="section-title">
+          <h2>Squad Players</h2>
+          <button type="button" class="btn-add" id="add-player">+ Add Player</button>
+        </div>
+        <p class="hint">Arms-crossed or confident standing pose works best (matches the reference cinematic style). First three appear as “The Front Line”, then the rest in groups. Black jersey with DESTROYERS logo recommended.</p>
+        <div id="players-list"></div>
+      </section>
+
+      <div class="actions">
+        <button type="button" class="btn-primary" id="btn-generate">Generate Cinematic Presentation</button>
+        <p class="note">The presentation runs ~60–90 seconds with morph-style transitions. Use clear, well-lit photos for best results.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== CINEMATIC PRESENTATION ========== -->
+  <div id="presentation-screen" class="screen">
+    <div id="bg-layer"></div>
+    <div id="vignette"></div>
+    <div id="slide-container"></div>
+
+    <div id="progress-bar"><div id="progress-fill"></div></div>
+    <div id="controls">
+      <button type="button" id="btn-prev" title="Previous">‹</button>
+      <button type="button" id="btn-playpause" title="Play / Pause">❚❚</button>
+      <button type="button" id="btn-next" title="Next">›</button>
+      <button type="button" id="btn-exit" title="Back to Editor">✕</button>
+    </div>
+    <div id="timer">0:00</div>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
